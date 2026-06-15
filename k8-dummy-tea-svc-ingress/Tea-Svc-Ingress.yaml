@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tea-ingress-service
+  namespace: riaacore
+spec:
+  rules:
+  - host: "tea.manav-testcluster-dal10-b-a9166536e84d902cbd2ea98b840f3cfd-0000.us-south.containers.appdomain.cloud"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: tea-svc
+            port:
+              number: 80
+status:
+  loadBalancer: {}
